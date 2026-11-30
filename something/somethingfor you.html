@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>For Parv, from Dishu</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --panel: rgba(251, 248, 242, .78);
+      --ink: #14213a;
+      --soft: #263449;
+      --accent: #713e14;
+      --teal: #2f7f78;
+      --edge: #14213a;
+      --glow: rgba(184, 101, 30, .10);
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: rgba(255, 255, 255, .78);
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.7;
+      min-height: 100vh;
+      background-image: linear-gradient(rgba(255, 255, 255, .32), rgba(255, 255, 255, .32)), url("us.jpeg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed
+    }
+
+    h1,
+    h2,
+    h3,
+    nav a,
+    .btn,
+    .lab {
+      font-family: 'Oswald', 'Arial Narrow', sans-serif;
+      letter-spacing: .02em
+    }
+
+    nav {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 5;
+      background: rgba(255, 255, 255, .78);
+      border-bottom: 2px solid var(--edge);
+      display: flex;
+      gap: 4px;
+      padding: 8px 12px;
+      overflow-x: auto;
+      justify-content: center
+    }
+
+    nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--soft);
+      padding: 6px 14px;
+      font-size: 16px;
+      border-bottom: 3px solid transparent
+    }
+
+    nav a:hover {
+      color: var(--ink)
+    }
+
+    nav a.on {
+      color: var(--ink);
+      border-bottom-color: var(--accent)
+    }
+
+    .nav-sticker {
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      align-self: center
+    }
+
+    .love-stickers {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 18px
+    }
+
+    .love-stickers img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 70px;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, .95)
+    }
+
+    .page {
+      display: none
+    }
+
+    .page.on {
+      display: block
+    }
+
+    h1 {
+      font-size: clamp(46px, 11vw, 92px);
+      line-height: 1;
+      margin: 0 0 16px;
+      font-weight: 700
+    }
+
+    h2 {
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.1;
+      margin: 0 0 10px;
+      font-weight: 700
+    }
+
+    .sub {
+      color: var(--soft);
+      font-style: italic;
+      margin: 0 0 20px
+    }
+
+    .btn {
+      font-size: 17px;
+      font-weight: 500;
+      background: rgba(251, 248, 242, .84);
+      color: var(--ink);
+      border: 2px solid var(--accent);
+      border-radius: 6px;
+      padding: 11px 26px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block
+    }
+
+    .btn.alt {
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--edge)
+    }
+
+    .btn:hover {
+      filter: brightness(1.1)
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 2px solid var(--edge);
+      border-radius: 20px;
+      padding: 22px
+    }
+
+    .sig {
+      font-style: italic;
+      color: var(--accent);
+      font-size: 22px
+    }
+
+    .moon {
+      font-size: 76px;
+      line-height: 1;
+      display: inline-block;
+      margin-bottom: 6px;
+      animation: bob 3s ease-in-out infinite
+    }
+
+    @keyframes bob {
+      50% {
+        transform: translateY(-10px) rotate(-6deg)
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .moon {
+        animation: none
+      }
+    }
+
+    .tl {
+      margin-top: 26px;
+      border-left: 3px solid var(--accent);
+      padding-left: 22px;
+      display: grid;
+      gap: 22px
+    }
+
+    .story-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
+      align-items: start;
+      gap: 22px
+    }
+
+    .story-photo {
+      width: 100%;
+      height: auto;
+      margin-top: 26px;
+      object-fit: contain;
+      object-position: center;
+      border: 3px solid var(--edge);
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(20, 33, 58, .18)
+    }
+
+    @media (max-width: 640px) {
+      .story-layout {
+        grid-template-columns: 1fr
+      }
+
+      .story-photo {
+        margin-top: 0
+      }
+    }
+
+    .tl .panel {
+      position: relative
+    }
+
+    .tl .panel::before {
+      content: "";
+      position: absolute;
+      left: -33px;
+      top: 26px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg)
+    }
+
+    .tl h3 {
+      margin: 0 0 2px;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--accent)
+    }
+
+    .tl p {
+      margin: 0
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 22px
+    }
+
+    .why-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 1.15fr);
+      align-items: start;
+      gap: 24px
+    }
+
+    .why-copy {
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-right: 8px
+    }
+
+    .why-photo {
+      display: block;
+      width: 100%;
+      height: calc(100vh - 120px);
+      min-height: 540px;
+      margin: 0;
+      position: sticky;
+      top: 90px;
+      object-fit: contain;
+      object-position: top center;
+      border: 3px solid var(--edge);
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(20, 33, 58, .18)
+    }
+
+    @media (max-width: 640px) {
+      .why-layout {
+        grid-template-columns: 1fr
+      }
+
+      .why-copy {
+        max-height: none;
+        overflow: visible;
+        padding-right: 0
+      }
+
+      .why-photo {
+        width: min(100%, 420px);
+        height: auto;
+        min-height: 0;
+        margin: 0 auto;
+        position: static
+      }
+    }
+
+    .flip {
+      font: inherit;
+      color: var(--ink);
+      text-align: left;
+      min-height: 150px;
+      cursor: pointer;
+      background: var(--panel);
+      border: 2px solid var(--edge);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-left: 6px solid var(--accent)
+    }
+
+    .flip:hover {
+      border-color: var(--accent)
+    }
+
+    .flip .big {
+      font-size: 36px;
+      line-height: 1
+    }
+
+    .flip h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 500
+    }
+
+    .flip .tx {
+      display: none;
+      color: var(--soft);
+      font-style: italic
+    }
+
+    .flip.open .tx {
+      display: block
+    }
+
+    .pal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px
+    }
+
+    .pal button {
+      font-size: 28px;
+      background: var(--panel);
+      border: 2px solid var(--edge);
+      border-radius: 10px;
+      cursor: pointer;
+      padding: 4px 10px
+    }
+
+    .pal button:hover {
+      border-color: var(--accent)
+    }
+
+    .board {
+      position: relative;
+      height: 360px;
+      margin-top: 16px;
+      border: 2px dashed var(--edge);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--panel)
+    }
+
+    .stk {
+      position: absolute;
+      font-size: 44px;
+      line-height: 1;
+      background: rgba(251, 247, 238, .82);
+      border-radius: 14px;
+      padding: 8px 10px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, .35);
+      transform: rotate(var(--r, 0deg));
+      user-select: none
+    }
+
+    .letters {
+      display: grid;
+      gap: 16px;
+      margin-top: 22px
+    }
+
+    .ltr {
+      background: var(--panel);
+      border: 2px solid var(--edge);
+      border-radius: 10px;
+      overflow: hidden
+    }
+
+    .ltr button {
+      font: inherit;
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px;
+      width: 100%;
+      text-align: left;
+      background: none;
+      color: var(--ink);
+      border: 0;
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px
+    }
+
+    .ltr button span:last-child {
+      color: var(--accent)
+    }
+
+    .ltr div {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--soft)
+    }
+
+    .ltr.open div {
+      display: block
+    }
+
+    .days {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(64px, 16vw, 120px);
+      line-height: 1;
+      color: var(--accent);
+      font-weight: 700
+    }
+
+    .date {
+      font: inherit;
+      color: var(--ink);
+      background: rgba(255, 255, 255, .82);
+      border: 2px solid var(--edge);
+      border-radius: 6px;
+      padding: 8px 12px
+    }
+
+    .pr {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 10px
+    }
+
+    .pr li {
+      padding-left: 34px;
+      position: relative
+    }
+
+    .pr li::before {
+      content: "♥";
+      position: absolute;
+      left: 0;
+      color: var(--accent)
+    }
+
+    .ltr {
+      border-radius: 20px
+    }
+
+    .ltr p {
+      margin: 0 0 12px
+    }
+
+    .el .ltr div {
+      color: var(--ink)
+    }
+
+    .el .ltr button {
+      font-size: 19px
+    }
+
+    .el .ltr {
+      border-left: 6px solid var(--accent)
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-top: 34px
+    }
+
+    .stat {
+      text-align: center;
+      color: var(--soft);
+      line-height: 1.4
+    }
+
+    .stat b {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 44px;
+      line-height: 1.1;
+      color: var(--accent)
+    }
+
+    .hh {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 500;
+      font-size: 24px;
+      margin: 0 0 8px
+    }
+
+    .safe-space {
+      margin-top: 24px;
+      border-left: 7px solid var(--teal);
+      background: rgba(251, 248, 242, .8)
+    }
+
+    .safe-space p {
+      margin: 0;
+      color: var(--soft)
+    }
+
+    .saved-note {
+      margin-top: 16px;
+      background: var(--panel);
+      border-left: 6px solid var(--teal)
+    }
+
+    .saved-note time {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--soft);
+      font-size: 14px
+    }
+
+    .saved-note p {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere
+    }
+
+    .note-input {
+      display: block;
+      width: 100%;
+      min-height: 150px;
+      margin: 14px 0 12px;
+      padding: 14px 16px;
+      resize: vertical;
+      font: inherit;
+      line-height: 1.5;
+      color: var(--ink);
+      background: rgba(255, 255, 255, .78);
+      border: 2px solid rgba(47, 127, 120, .55);
+      border-radius: 12px
+    }
+
+    .note-status {
+      display: inline-block;
+      margin-left: 12px;
+      color: var(--soft);
+      font-size: 14px
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0
+    }
+
+    .qlinks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px
+    }
+
+    .ql {
+      display: block;
+      text-decoration: none;
+      color: var(--soft);
+      padding: 16px 18px
+    }
+
+    .ql b {
+      display: block;
+      color: var(--ink);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 500;
+      font-size: 20px
+    }
+
+    .ql:hover {
+      border-color: var(--accent)
+    }
+
+    .cutebar {
+      text-align: center;
+      font-size: 26px;
+      letter-spacing: 8px;
+      margin: 30px 0 4px
+    }
+
+    footer {
+      text-align: center;
+      color: var(--soft);
+      margin-top: 44px;
+      font-size: 15px;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, .95)
+    }
+  </style>
+</head>
+
+<body>
+  <nav id="nav">
+    <a href="#home">🏠 Home</a><a href="#us">📖 Us</a><a href="#reasons">💛 Why you</a><a href="#stickers">🧸
+      Stickers</a><a href="#letters">💌 Letters</a><a href="#private">🔒 Private</a><a href="#forever">♾️ bitch always</a>
+    <img class="nav-sticker" src="https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyYW1oNWY1d2hna210OXN1cmZmc29tMHAxcmN4bjc4eWJxaHl2bnA2bCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/fvN5KrNcKKUyX7hNIA/source.gif" alt="">
+    <img class="nav-sticker" src="https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyNXhldDUxbWx3anR2eXR1ZGpqcXplYzVsZDFqcmhpcTh1MDBpb2x2eiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/qFmdpUKAFZ6rMobzzu/giphy.gif" alt="">
+  </nav>
+  <main>
+
+    <section class="page" id="p-home">
+      <span class="moon">🌙</span>
+      <h1>Parv,<br>this one’s for you.</h1>
+      <p class="sub">Not for an occasion. Just because you deserve to know how much you mean to me.</p>
+      <p>I’m not great at saying everything out loud, so I built you a small place to keep it. Six pages, all about us.
+        Take your time with it.</p>
+      <p class="sig">With all my love, Dishu 🧸</p>
+      <div class="row"><a class="btn" href="#us">Start with our story</a><a class="btn alt" href="#forever">See our days
+          together</a></div>
+      <div class="stats">
+        <div class="panel stat"><b>∞</b>times I think of you a day</div>
+        <div class="panel stat"><b>100%</b>on your side, always</div>
+        <div class="panel stat"><b>1</b>you, my favourite person</div>
+      </div>
+      <div class="panel safe-space">
+        <h3 class="hh">A little note for me 🤍</h3>
+        <p>You can write anything here—the big things, the little things, or whatever’s on your mind. I’ll listen with love. 🧸</p>
+        <label for="private-note" class="sr-only">Write a private note</label>
+        <textarea class="note-input" id="private-note" placeholder="Write anything you want to tell me…"></textarea>
+        <button class="btn" id="save-note">Save my note 🤍</button>
+        <span class="note-status" id="note-status" aria-live="polite">Your note stays saved on this device.</span>
+        <p style="margin-top:14px"><a class="btn alt" href="#private">Read my saved notes 🔒</a></p>
+      </div>
+      <div class="panel" style="margin-top:26px">
+        <h3 class="hh">Today’s note for you 💌</h3>
+        <p id="qt" style="margin:0 0 14px;font-style:italic">Loving you is the easiest thing I’ve ever done.</p>
+        <button class="btn alt" id="qb">Another one 🧸</button>
+      </div>
+      <h3 class="hh" style="margin-top:34px">Where to next?</h3>
+      <div class="qlinks">
+        <a class="panel ql" href="#us"><b>📖 Our story</b><span>The chapters I keep coming back to</span></a>
+        <a class="panel ql" href="#reasons"><b>💛 Why you</b><span>Reasons and letters from my heart</span></a>
+        <a class="panel ql" href="#stickers"><b>🧸 Stickers</b><span>Decorate our little board</span></a>
+        <a class="panel ql" href="#letters"><b>💌 Letters</b><span>14 “open when” letters</span></a>
+        <a class="panel ql" href="#forever"><b>♾️ bitch</b><span>Days together and my promises</span></a>
+      </div>
+      <div class="panel" style="margin-top:30px;text-align:center">
+        <p style="margin:0 0 12px" id="hm">Need a hug right now? Press the button. 🤗</p>
+        <button class="btn" id="hug">Send Dishu a hug 🫂</button>
+        <p style="margin:12px 0 0;color:var(--soft)">Hugs sent: <b id="hc">0</b></p>
+      </div>
+    </section>
+
+    <section class="page" id="p-us">
+      <h2>Our story</h2>
+      <p class="sub">The chapters I keep coming back to.</p>
+      <div class="story-layout">
+       <div class="tl">
+        <div class="panel">
+          <h3>Where our story began 💫</h3>
+          <p>We first met at a college meeting. I had no idea that one ordinary day would become the beginning of my favourite story.</p>
+        </div>
+        <div class="panel">
+          <h3>One résumé, lots of conversations 📄</h3>
+          <p>We started talking because of your résumé—who knew a résumé could be such a good matchmaker? Hahaa. Soon, I was finding every excuse to keep our conversations going.</p>
+        </div>
+        <div class="panel">
+          <h3>And then I fell for you 🤍</h3>
+          <p>Somewhere between all those chats and little moments, my heart quietly picked you. Before I knew it, I was completely in love with you.</p>
+        </div>
+        <div class="panel">
+          <h3>A little heartbreak 💌</h3>
+          <p>When you rejected me, it hurt more than I knew how to say. I cried for you, then held on to the hope that life might still have a sweet surprise for us.</p>
+        </div>
+        <div class="panel">
+          <h3>Through all the twists 🌦️</h3>
+          <p>Our path wasn’t simple, but every turn brought its own lesson, laugh, and little bit of hope. We kept finding our way toward each other.</p>
+        </div>
+        <div class="panel">
+          <h3>May 9, 2026 — your beautiful yes 🥹</h3>
+          <p>After everything we’d been through, you finally proposed to me. That day, my heart got the answer it had been dreaming of—and our next chapter began. I’ll treasure that “yes” forever. 💍</p>
+        </div>
+       </div>
+       <img class="story-photo" src="haha.jpeg" alt="A sweet moment together at a café">
+      </div>
+    </section>
+
+    <section class="page" id="p-reasons">
+      <div class="why-layout">
+        <div class="why-copy">
+          <h2>Why you 💛</h2>
+          <p class="sub">Tap a card to open it, then read the letters below. Slowly. 🧸</p>
+          <div class="grid" id="rg"></div>
+        </div>
+        <img class="why-photo" src="hehe.jpeg" alt="A happy day together outdoors">
+      </div>
+      <div class="cutebar">🐻 🤍 🌙 🤍 🐻</div>
+      <h2 style="margin-top:10px">Letters from my heart 💌</h2>
+      <p class="sub">Written just for you, Parv. Tap one to read it.</p>
+      <div class="letters el" id="el"></div>
+      <p class="sig" style="text-align:center;margin-top:28px">I love you, my Parv 🤍<br>Dishu</p>
+    </section>
+
+    <section class="page" id="p-stickers">
+      <h2>Sticker wall</h2>
+      <p class="sub">Tap a sticker to stick it down. Make the board yours.</p>
+      <div class="pal" id="pal"></div>
+      <div class="board" id="board"></div>
+      <div class="row"><button class="btn alt" id="clr">Clear board</button></div>
+    </section>
+
+    <section class="page" id="p-letters">
+      <h2>Open when…</h2>
+      <p class="sub">Little letters for the days you need them. 14 of them, so take your time. 🧸</p>
+      <div class="row" style="margin:0 0 20px"><button class="btn" id="rnd">🎲 Pick a letter for me</button></div>
+      <div class="letters" id="lt"></div>
+      <p class="sig" style="text-align:center;margin-top:26px">More letters coming soon, I promise 💌</p>
+    </section>
+
+    <section class="page" id="p-private">
+      <h2>Your private notes 🔒</h2>
+      <p class="sub">A little space to come back to the things you’ve written.</p>
+      <p class="sub">Notes are saved in this browser on this device.</p>
+      <div id="saved-notes"></div>
+      <p style="margin-top:22px"><a class="btn alt" href="#home">Back to your note space</a></p>
+    </section>
+
+    <section class="page" id="p-forever">
+      <h2>Days with you</h2>
+      <p class="sub">Pick the day we started and watch it count.</p>
+      <div class="panel" style="text-align:center">
+        <div class="days" id="dd">0</div>
+        <div>days of loving you</div>
+        <p style="margin:14px 0 0"><label for="sd">Our day: </label><input class="date" type="date" id="sd"></p>
+      </div>
+      <h3 style="margin:30px 0 0;font-size:26px;font-weight:500">My promises to you</h3>
+      <ul class="pr">
+        <li>I’ll be on your side, even on the days you’re wrong.</li>
+        <li>I’ll cheer louder than anyone for every win you have.</li>
+        <li>I’ll stay when things get hard, and hold your hand through it.</li>
+        <li>I’ll keep choosing you, in every season.</li>
+      </ul>
+      <div class="panel" style="margin-top:28px">
+        <p style="margin:0 0 10px">Parv, you make me feel safe, seen and completely myself. Thank you for being my
+          person. Whatever comes next, I want you beside me for it.</p>
+        <p class="sig" style="margin:0">Your babiieeee,<br>Dishu ♥</p>
+      </div>
+    </section>
+
+    <footer>Made with love by Dishu, for Parv Arora</footer>
+  </main>
+
+  <script>
+    (function () {
+      var pages = ['home', 'us', 'reasons', 'stickers', 'letters', 'private', 'forever'];
+      function route() {
+        var h = (location.hash || '#home').slice(1);
+        if (pages.indexOf(h) < 0) h = 'home';
+        pages.forEach(function (p) { document.getElementById('p-' + p).classList.toggle('on', p === h) });
+        document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + h) });
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener('hashchange', route); route();
+
+      var gifStickers = [
+        ['https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyYW1oNWY1d2hna210OXN1cmZmc29tMHAxcmN4bjc4eWJxaHl2bnA2bCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/fvN5KrNcKKUyX7hNIA/source.gif', 'Two cartoon bears hugging'],
+        ['https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyNXhldDUxbWx3anR2eXR1ZGpqcXplYzVsZDFqcmhpcTh1MDBpb2x2eiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/qFmdpUKAFZ6rMobzzu/giphy.gif', 'Two cats hugging with hearts'],
+        ['https://media3.giphy.com/media/OaS5l9p6gNJmOhZgI1/source.gif', 'Two little birds cuddling'],
+        ['https://media1.tenor.com/m/e8Hp8vhR2jEAAAAC/kiss-passionate-kiss.gif', 'A cute cartoon couple sharing a kiss']
+      ];
+      document.querySelectorAll('.page').forEach(function (page) {
+        var subtitle = page.querySelector('.sub');
+        if (!subtitle) return;
+        var strip = document.createElement('div');
+        strip.className = 'love-stickers';
+        strip.setAttribute('aria-label', 'Cute animated love stickers');
+        gifStickers.forEach(function (item) {
+          var img = document.createElement('img');
+          img.src = item[0]; img.alt = item[1]; img.loading = 'lazy';
+          strip.appendChild(img);
+        });
+        subtitle.insertAdjacentElement('afterend', strip);
+      });
+
+      var rs = [['😎', 'Your confidence', 'It’s calm, never loud, and it makes me feel safe.'], ['🤝', 'Your loyalty', 'You show up. Every time. That means the world.'], ['😂', 'Your humour', 'You make me laugh at the silliest things.'], ['🧠', 'Your mind', 'I love how you think and what you dream about.'], ['🔥', 'Your drive', 'Watching you chase your goals inspires me.'], ['🫶', 'Your heart', 'Underneath the tough side, you’re the softest person I know.']];
+      var rg = document.getElementById('rg');
+      rs.forEach(function (r) {
+        var b = document.createElement('button'); b.className = 'flip';
+        b.innerHTML = '<span class="big">' + r[0] + '</span><h3>' + r[1] + '</h3><span class="tx">' + r[2] + '</span>';
+        b.onclick = function () { b.classList.toggle('open') }; rg.appendChild(b)
+      });
+
+      var ls = [['Open when you’re tired', 'You carry so much and never complain. Rest. I’m proud of you, and I’m right here.'], ['Open when you’re stressed', 'Breathe. You’ve handled harder things than this. Whatever happens, we’ll face it together.'], ['Open when you miss me', 'I’m missing you too, probably at the exact same moment. Think of me and smile.'], ['Open when you doubt yourself', 'You’re stronger and more capable than you know. I believe in you completely.'], ['Open when you need a reminder', 'You are loved. Deeply, honestly and every day. Never forget it.'], ['Open when you can’t sleep', 'Close your eyes and imagine me next to you, telling you it’s okay to switch off now. Everything can wait till morning. Sleep well, my love.'], ['Open when you’re angry at me', 'Okay, I probably messed up. Take your time, then come talk to me. I’d rather fix it with you than be right without you.'], ['Open when you’ve had a bad day', 'Come here. Whatever happened, it doesn’t change who you are. Tell me everything, or tell me nothing and I’ll just stay with you.'], ['Open when you achieve something big', 'I knew you could do it! I’m so proud of you that I can’t stop smiling. Celebrate loudly. You earned every bit of it.'], ['Open when you feel unloved', 'Stop right there. You are loved, by me, so completely that it scares me sometimes. Don’t let a bad thought tell you otherwise.'], ['Open when we’re far apart', 'Distance is just a number. My heart is wherever you are, and every mile only makes the next hug sweeter.'], ['Open when you want to smile', 'Remember the last time we laughed until it hurt? Hold on to that. I’m already planning the next one.'], ['Open on a Monday morning', 'New week, same me, cheering for you. Go and be amazing. Text me when you’re done and tell me all about it.'], ['Open when you’re not feeling well', 'I wish I could take your pain away. Rest, drink water and let yourself be looked after. I’m sending the biggest, gentlest hug.']];
+      var lt = document.getElementById('lt');
+      ls.forEach(function (l) {
+        var d = document.createElement('div'); d.className = 'ltr';
+        d.innerHTML = '<button aria-expanded="false"><span>' + l[0] + '</span><span>+</span></button><div>' + l[1] + '</div>';
+        var bt = d.querySelector('button');
+        bt.onclick = function () { var o = d.classList.toggle('open'); bt.setAttribute('aria-expanded', o); bt.lastChild.textContent = o ? '–' : '+' }; lt.appendChild(d)
+      });
+
+      document.getElementById('rnd').onclick = function () { var it = lt.querySelectorAll('.ltr'); var d = it[Math.floor(Math.random() * it.length)]; if (!d.classList.contains('open')) d.querySelector('button').click(); d.scrollIntoView({ behavior: 'smooth', block: 'center' }) };
+      var qs = ['Loving you is the easiest thing I’ve ever done.', 'You’re my favourite notification, my favourite hello and my favourite person.', 'Every ordinary day is better because you’re in it.', 'I don’t need a perfect life. I just need you in mine.', 'With you, home isn’t a place. It’s a person.', 'Whatever today throws at you, remember I’m on your side.', 'You’re the reason I smile at my phone like a fool.', 'I’d choose you in every version of my life.'], qi = 0;
+      document.getElementById('qb').onclick = function () { qi = (qi + 1 + Math.floor(Math.random() * (qs.length - 1))) % qs.length; document.getElementById('qt').textContent = qs[qi] };
+      var hc = 0, hms = ['Hug received! Dishu is squeezing you back 🤗', 'Another one! Dishu is blushing 🥺', 'Okay, that’s a lot of love. Keep them coming 💛', 'Dishu says: I love you too, more than you know 🧸'];
+      document.getElementById('hug').onclick = function () { hc++; document.getElementById('hc').textContent = hc; document.getElementById('hm').textContent = hms[hc % hms.length] };
+      var privateNote = document.getElementById('private-note'), noteStatus = document.getElementById('note-status');
+      var savedNotes = document.getElementById('saved-notes');
+      function renderSavedNotes() {
+        var entries = [];
+        try { entries = JSON.parse(localStorage.getItem('parv-private-notes') || '[]') } catch (e) { }
+        try {
+          var olderNote = localStorage.getItem('parv-private-note');
+          if (olderNote) entries.unshift({ text: olderNote, date: 'Previously saved' });
+        } catch (e) { }
+        savedNotes.innerHTML = '';
+        if (!entries.length) {
+          var empty = document.createElement('div'); empty.className = 'panel';
+          empty.textContent = 'Your saved notes will appear here 🤍'; savedNotes.appendChild(empty); return;
+        }
+        entries.slice().reverse().forEach(function (entry) {
+          var card = document.createElement('article'); card.className = 'panel saved-note';
+          var time = document.createElement('time'); time.textContent = entry.date;
+          var content = document.createElement('p'); content.textContent = entry.text;
+          card.appendChild(time); card.appendChild(content); savedNotes.appendChild(card);
+        });
+      }
+      renderSavedNotes();
+      document.getElementById('save-note').onclick = function () {
+        var text = privateNote.value.trim();
+        if (!text) { noteStatus.textContent = 'Write a little note first 🤍'; return; }
+        try {
+          var entries = JSON.parse(localStorage.getItem('parv-private-notes') || '[]');
+          entries.push({ text: text, date: new Date().toLocaleString() });
+          localStorage.setItem('parv-private-notes', JSON.stringify(entries));
+          privateNote.value = '';
+          renderSavedNotes();
+          noteStatus.textContent = 'Saved in your private notes on this device 🤍';
+        } catch (e) {
+          noteStatus.textContent = 'Could not save here. You can keep this page open while you write.';
+        }
+      };
+      var es = [['To the boy who feels everything quietly 🤍', 'You are strong, and everyone sees it. But I also see the quiet parts, the tired days and the things you don’t say out loud.\nI want you to know you never have to be strong with me. You can just be Parv. I’ll love that boy just as much, maybe even more.'], ['What you don’t know you do to me 🌙', 'You don’t know it, but your voice calms me down. Your name on my screen can turn a bad day around.\nYou make me feel safe in a world that is loud and busy. That is a rare thing, and I never take it for granted.'], ['For the days you feel alone 🧸', 'If the world ever feels heavy and you think no one understands, please remember me.\nI’m on your side. Not just when you win, but especially when you’re hurting. Come to me, tell me everything, and I’ll hold it with you.'], ['Thank you, Parv 💛', 'Thank you for the patience you show me, for the little things you do that you think I don’t notice, and for choosing me again and again.\nYou make me want to be softer, braver and better. I hope I do the same for you.'], ['If I ever forget to say it 💌', 'Some days I might get busy or quiet or cranky. But please never doubt this: my heart is yours.\nYou are my favourite person, my safe place and my home. I love you more than these words can ever say.']];
+      var el = document.getElementById('el');
+      es.forEach(function (l) {
+        var d = document.createElement('div'); d.className = 'ltr';
+        d.innerHTML = '<button aria-expanded="false"><span>' + l[0] + '</span><span>+</span></button><div><p>' + l[1].split('\n').join('</p><p>') + '</p></div>';
+        var bt = d.querySelector('button');
+        bt.onclick = function () { var o = d.classList.toggle('open'); bt.setAttribute('aria-expanded', o); bt.lastChild.textContent = o ? '–' : '+' }; el.appendChild(d)
+      });
+
+      var st = ['🌙', '⭐', '🔥', '🏍️', '🎧', '🎮', '🏏', '⚽', '🍕', '🧢', '🖤', '♥️', '🦁', '🐺', '🚗', '🕶️', '☕', '🛫', '🐻', '🧸', '🐶', '🍫', '🌟', '💌'];
+      var pal = document.getElementById('pal'), board = document.getElementById('board');
+      st.forEach(function (e) {
+        var b = document.createElement('button'); b.textContent = e; b.setAttribute('aria-label', 'Add sticker ' + e);
+        b.onclick = function () {
+          var s = document.createElement('span'); s.className = 'stk'; s.textContent = e;
+          s.style.left = (Math.random() * 82) + '%'; s.style.top = (Math.random() * 72) + '%'; s.style.setProperty('--r', (Math.random() * 40 - 20) + 'deg');
+          s.style.fontSize = (34 + Math.random() * 26) + 'px'; board.appendChild(s)
+        }; pal.appendChild(b)
+      });
+      document.getElementById('clr').onclick = function () { board.innerHTML = '' };
+
+      var sd = document.getElementById('sd'), dd = document.getElementById('dd');
+      function calc() {
+        var v = sd.value; if (!v) { dd.textContent = '0'; return }
+        var n = Math.floor((Date.now() - new Date(v + 'T00:00:00').getTime()) / 864e5); dd.textContent = n < 0 ? '0' : n
+      }
+      try { var sv = localStorage.getItem('ourday'); if (sv) sd.value = sv } catch (e) { }
+      sd.onchange = function () { try { localStorage.setItem('ourday', sd.value) } catch (e) { } calc() }; calc();
+    })();
+  </script>
+</body>
+
+</html>
